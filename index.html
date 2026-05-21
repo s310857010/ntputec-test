@@ -307,7 +307,7 @@ async function loadDatesFromSheet() {
   } catch(e) {
     console.log('Sheet 讀取失敗，使用預設日期');
   }
-  renderList();
+  loadDatesFromSheet();
 }
   
   const sites = [
