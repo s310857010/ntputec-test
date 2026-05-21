@@ -288,27 +288,6 @@
 <script>
   // 全國 & 各縣市教師甄選入口清單（示範）
   const sites = [
-    const SHEET_ID = '1xaGTYcOUKKzOCaBrkHTejvQz40jSSuG8CpNDOVyjRa8';
-const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=工作表1`;
-
-async function loadDatesFromSheet() {
-  try {
-    const res = await fetch(SHEET_URL);
-    const text = await res.text();
-    const json = JSON.parse(
-      text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*?)\);/)[1]
-    );
-    json.table.rows.forEach(row => {
-      const county = row.c[0]?.v;
-      const name   = row.c[1]?.v;
-      const date   = row.c[5]?.v;
-      const site = sites.find(s => s.county === county && s.name === name);
-      if (site && date) site.lastNotice = date;
-    });
-  } catch(e) {
-    console.log('Sheet 讀取失敗，使用預設日期');
-  }
-loadDatesFromSheet();
 }
     // 全國入口
     {
